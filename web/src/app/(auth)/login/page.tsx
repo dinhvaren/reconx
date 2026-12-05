@@ -90,12 +90,19 @@ export default function LoginPage() {
   return (
     <div className="flex h-dvh">
       {/* Left panel */}
-      <div className="hidden flex-col items-center justify-center bg-primary p-12 text-center lg:flex lg:w-1/3">
+      <div className="hidden flex-col items-center justify-center bg-[#071018] p-12 text-center lg:flex lg:w-1/3">
         <div className="relative flex items-center justify-center">
-          <div className="absolute size-80 rounded-full border border-primary-foreground/10" />
-          <div className="absolute size-60 rounded-full border border-primary-foreground/15" />
-          <div className="absolute size-40 rounded-full border border-primary-foreground/20" />
-          <Image src="/logo.png" alt="RECONX" width={160} height={160} className="relative brightness-0 invert" />
+          <div className="absolute size-80 rounded-full border border-[#00d9ff]/15" />
+          <div className="absolute size-60 rounded-full border border-[#00c896]/20" />
+          <div className="absolute size-40 rounded-full border border-[#ffb547]/25" />
+          <Image
+            src="/reconx-logo-dark.svg"
+            alt="RECONX"
+            width={238}
+            height={64}
+            className="relative h-auto w-60"
+            priority
+          />
         </div>
       </div>
 
@@ -173,9 +180,8 @@ export default function LoginPage() {
             <p className="rounded-lg border bg-muted/40 p-3 text-foreground/80">
               These Terms of Use and Disclaimer (the "Statement") form an agreement between you and the RECONX project
               (derived from the ARTEX project) authors and contributors regarding your use of this software. Before
-              using it, carefully read and fully
-              understand every provision, particularly the disclaimers, limitations of liability, and prohibitions
-              highlighted in bold or colored blocks.
+              using it, carefully read and fully understand every provision, particularly the disclaimers, limitations
+              of liability, and prohibitions highlighted in bold or colored blocks.
               <span className="font-medium text-foreground">
                 {" "}
                 By downloading, installing, accessing, or using this software in any way, you are deemed to have read,
@@ -192,11 +198,11 @@ export default function LoginPage() {
               </h4>
               <p className="pl-7">
                 This software (RECONX, derived from ARTEX) is an open source program released under the GNU Affero
-                General Public License
-                v3.0 (AGPL-3.0). You may freely use, copy, modify, and distribute it in accordance with that license;
-                however, any derivative work (including online services provided to third parties over a network) must
-                also be released as open source under AGPL-3.0, with its complete corresponding source code made
-                available to users. The accompanying LICENSE file contains the full, authoritative AGPL-3.0 terms.
+                General Public License v3.0 (AGPL-3.0). You may freely use, copy, modify, and distribute it in
+                accordance with that license; however, any derivative work (including online services provided to third
+                parties over a network) must also be released as open source under AGPL-3.0, with its complete
+                corresponding source code made available to users. The accompanying LICENSE file contains the full,
+                authoritative AGPL-3.0 terms.
               </p>
             </section>
 

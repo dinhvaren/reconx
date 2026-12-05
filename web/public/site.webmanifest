@@ -1,0 +1,23 @@
+{
+  "name": "RECONX AI Security Platform",
+  "short_name": "RECONX",
+  "description": "AI-powered offensive security and autonomous assessment platform.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1015",
+  "theme_color": "#071018",
+  "icons": [
+    {
+      "src": "/reconx-icon-dark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

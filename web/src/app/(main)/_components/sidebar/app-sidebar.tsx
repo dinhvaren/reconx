@@ -42,7 +42,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           <SidebarMenuItem>
             <SidebarMenuButton asChild>
               <Link prefetch={false} href="/function/tasks">
-                <Image src="/logo.png" alt="RECONX" width={40} height={40} className="shrink-0" />
+                <Image src="/reconx-icon.svg" alt="RECONX" width={40} height={40} className="shrink-0" priority />
                 <span className="font-semibold text-base">{APP_CONFIG.name}</span>
               </Link>
             </SidebarMenuButton>

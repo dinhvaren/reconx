@@ -7,7 +7,7 @@ export const APP_CONFIG = {
   version: packageJson.version,
   copyright: `© ${currentYear}, RECONX.`,
   meta: {
-    title: "RECONX — Autonomous Penetration Testing Console",
-    description: "Console for an LLM-driven autonomous penetration testing system",
+    title: "RECONX — AI Security Platform",
+    description: "AI-powered offensive security and autonomous assessment platform.",
   },
 };

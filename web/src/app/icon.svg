@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="reconx-favicon-title">
+  <title id="reconx-favicon-title">RECONX</title>
+  <rect width="64" height="64" rx="14" fill="#071018"/>
+  <rect x=".75" y=".75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#00D9FF" stroke-opacity=".3" stroke-width="1.5"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 52V13h16.5c9.4 0 17 7.2 17 16.1 0 6.4-3.6 11.9-9 14.4L51 52" stroke="#00D9FF" stroke-width="4.8"/>
+    <path d="M50 13 14 52" stroke="#00C896" stroke-width="4"/>
+  </g>
+  <g stroke="#071018" stroke-width="1.4">
+    <circle cx="14" cy="13" r="3.2" fill="#00D9FF"/>
+    <circle cx="50" cy="13" r="3.2" fill="#FFB547"/>
+    <circle cx="14" cy="52" r="3.2" fill="#FFB547"/>
+    <circle cx="51" cy="52" r="3.2" fill="#00C896"/>
+    <path d="m28.5 29.5 3.5-3.5 3.5 3.5-3.5 3.5Z" fill="#FFB547"/>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 238 64" role="img" aria-labelledby="reconx-logo-light-title">
+  <title id="reconx-logo-light-title">RECONX for light backgrounds</title>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 52V13h16.5c9.4 0 17 7.2 17 16.1 0 6.4-3.6 11.9-9 14.4L51 52" stroke="#007B93" stroke-width="4.5"/>
+    <path d="M50 13 14 52" stroke="#007E75" stroke-width="3.8"/>
+  </g>
+  <g stroke="#F4FBFC" stroke-width="1.3">
+    <circle cx="14" cy="13" r="3" fill="#007B93"/>
+    <circle cx="50" cy="13" r="3" fill="#B86800"/>
+    <circle cx="14" cy="52" r="3" fill="#B86800"/>
+    <circle cx="51" cy="52" r="3" fill="#007E75"/>
+    <path d="m28.5 29.5 3.5-3.5 3.5 3.5-3.5 3.5Z" fill="#B86800"/>
+  </g>
+  <text x="70" y="42" fill="#132027" font-family="Geist, Inter, Arial, sans-serif" font-size="26" font-weight="650" letter-spacing="1.8">RECONX</text>
+  <circle cx="226" cy="31" r="2.25" fill="#B86800"/>
+</svg>
