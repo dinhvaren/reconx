@@ -8,7 +8,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : "list",
   use: {
-    baseURL: "http://127.0.0.1:4173",
+    baseURL: "http://127.0.0.1:41737",
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
   },
@@ -18,9 +18,9 @@ export default defineConfig({
     { name: "mobile-chromium", use: { ...devices["Pixel 7"] } },
   ],
   webServer: {
-    command: "npm run dev -- --hostname 127.0.0.1 --port 4173",
+    command: "npm run dev -- --hostname 127.0.0.1 --port 41737",
     env: { ...process.env, NEXT_PUBLIC_MOCK: "1" },
-    url: "http://127.0.0.1:4173/function/tasks",
+    url: "http://127.0.0.1:41737/function/tasks",
     reuseExistingServer: false,
     timeout: 120_000,
   },

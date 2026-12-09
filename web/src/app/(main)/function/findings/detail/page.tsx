@@ -172,7 +172,7 @@ function FindingDetailInner() {
                   <p className="whitespace-pre-wrap text-sm leading-relaxed">{finding.summary || "(no summary)"}</p>
                 </CardContent>
               </Card>
-              <FindingRetestPanel key={id} findingId={id} readOnly={finding.inherited} onCompleted={load} />
+              <FindingRetestPanel key={`retest-${id}`} findingId={id} readOnly={finding.inherited} onCompleted={load} />
               <Card>
                 <CardHeader>
                   <CardTitle className="text-sm">Evidence / PoC</CardTitle>
@@ -188,7 +188,7 @@ function FindingDetailInner() {
                 </CardContent>
               </Card>
               <FindingTrafficPanel
-                key={id}
+                key={`traffic-${id}`}
                 findingId={id}
                 contextTask={contextTaskId || undefined}
                 readOnly={finding.inherited}
@@ -305,14 +305,14 @@ function FindingDetailInner() {
                 {/* Task */}
                 <FieldRow label="Task">
                   {finding.task_id ? (
-                    <Link
+                    <a
                       href={`/function/tasks/detail?id=${finding.task_id}`}
                       className="inline-flex max-w-[16rem] items-center gap-1 text-primary hover:underline"
                       title={finding.task_description}
                     >
                       <span className="truncate">{finding.task_description || `#${finding.task_id}`}</span>
                       <ArrowUpRightIcon className="size-3 shrink-0" />
-                    </Link>
+                    </a>
                   ) : (
                     <span className="text-muted-foreground">— (task deleted)</span>
                   )}

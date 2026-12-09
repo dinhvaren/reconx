@@ -212,7 +212,12 @@ export function FindingsTab({ taskId }: { taskId: string }) {
           </button>
         </div>
         {items.map((f) => (
-          <Row key={f.id} f={f} contextTaskId={taskId} onStatus={onStatus} />
+          <Row
+            key={f.finding_id ?? `${f.task_id ?? taskId}:${f.id}`}
+            f={f}
+            contextTaskId={taskId}
+            onStatus={onStatus}
+          />
         ))}
         {items.length === 0 && (
           <p className="px-4 py-8 text-center text-muted-foreground text-sm">

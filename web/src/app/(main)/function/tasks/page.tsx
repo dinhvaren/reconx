@@ -2,8 +2,6 @@
 
 import * as React from "react";
 
-import Link from "next/link";
-
 import {
   DndContext,
   type DragEndEvent,
@@ -1196,8 +1194,26 @@ const TaskRow = React.memo(function TaskRow({
   selected: boolean;
   onSelectedChange: (id: string, checked: boolean) => void;
 }) {
+  const detailHref = `/function/tasks/detail?id=${encodeURIComponent(task.id)}`;
+  const openRow = (event: React.MouseEvent<HTMLTableRowElement>) => {
+    const target = event.target as HTMLElement;
+    if (target.closest("a, button, input, select, textarea, [role='checkbox'], [role='combobox']")) return;
+    window.location.assign(detailHref);
+  };
+  const openRowFromKeyboard = (event: React.KeyboardEvent<HTMLTableRowElement>) => {
+    if (event.target !== event.currentTarget || (event.key !== "Enter" && event.key !== " ")) return;
+    event.preventDefault();
+    window.location.assign(detailHref);
+  };
+
   return (
-    <TableRow className="group border-border/60" data-state={selected ? "selected" : undefined}>
+    <TableRow
+      className="group cursor-pointer border-border/60"
+      data-state={selected ? "selected" : undefined}
+      onClick={openRow}
+      onKeyDown={openRowFromKeyboard}
+      tabIndex={0}
+    >
       <TableCell>
         <Checkbox
           checked={selected}
@@ -1221,13 +1237,13 @@ const TaskRow = React.memo(function TaskRow({
         </div>
       </TableCell>
       <TableCell className="@5xl:table-cell hidden @7xl:max-w-40 max-w-24 text-muted-foreground">
-        <Link
+        <a
           href={`/function/tasks/detail?id=${encodeURIComponent(task.id)}`}
           className="block truncate rounded-sm hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           title={task.description}
         >
           {task.description}
-        </Link>
+        </a>
       </TableCell>
       <TableCell
         className="@5xl:max-w-24 @7xl:max-w-40 @xl:max-w-16 max-w-10 truncate text-muted-foreground"
@@ -1308,9 +1324,9 @@ const TaskRow = React.memo(function TaskRow({
       <TableCell className="text-right">
         <div className="ml-auto flex @3xl:w-42 @xl:w-24 w-8 flex-wrap items-center justify-end gap-0.5">
           <Button size="icon" variant="ghost" asChild aria-label="View task details" title="View task details">
-            <Link href={`/function/tasks/detail?id=${encodeURIComponent(task.id)}`}>
+            <a href={`/function/tasks/detail?id=${encodeURIComponent(task.id)}`}>
               <EyeIcon />
-            </Link>
+            </a>
           </Button>
           <TaskControlButton task={task} onControl={onControl} />
           <TaskPinAction task={task} onTogglePinned={onTogglePinned} />
@@ -1391,13 +1407,13 @@ function TaskNameEditor({ task, onRename }: { task: Task; onRename: (task: Task,
 
   return (
     <div className="flex min-w-0 items-center gap-1">
-      <Link
+      <a
         href={`/function/tasks/detail?id=${encodeURIComponent(task.id)}`}
         className="min-w-0 truncate rounded-sm hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         title={task.name?.trim() ? task.name : task.description}
       >
         {task.name?.trim() ? task.name : <span className="text-muted-foreground">Untitled</span>}
-      </Link>
+      </a>
       <Button
         type="button"
         variant="ghost"
@@ -2761,9 +2777,9 @@ function DraggableCategoryTask({ task, disabled, moving }: { task: Task; disable
       </ItemMedia>
       <ItemContent className="min-w-0">
         <ItemTitle className="w-full min-w-0">
-          <Link href={`/function/tasks/detail?id=${encodeURIComponent(task.id)}`} className="truncate hover:underline">
+          <a href={`/function/tasks/detail?id=${encodeURIComponent(task.id)}`} className="truncate hover:underline">
             {task.name?.trim() || task.description || `Task #${task.id}`}
-          </Link>
+          </a>
         </ItemTitle>
         <ItemDescription className="line-clamp-1">
           #{task.id} · {task.description}

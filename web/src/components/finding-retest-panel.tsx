@@ -2,8 +2,6 @@
 
 import * as React from "react";
 
-import Link from "next/link";
-
 import { RotateCcwIcon } from "lucide-react";
 
 import { FindingRetestDialog } from "@/components/finding-retest-dialog";
@@ -91,10 +89,10 @@ export function FindingRetestPanel({
         </div>
         {running?.conversation_id != null ? (
           <Button asChild variant="outline" size="sm">
-            <Link href={`/chat?c=${running.conversation_id}`} title="View the active retest session">
+            <a href={`/chat?c=${running.conversation_id}`} title="View the active retest session">
               <Spinner data-icon="inline-start" aria-hidden="true" />
               Retesting
-            </Link>
+            </a>
           </Button>
         ) : null}
         {!running && !readOnly ? (
@@ -142,7 +140,7 @@ export function FindingRetestPanel({
                   </span>
                   {item.conversation_id != null ? (
                     <Button asChild variant="ghost" size="sm" className="ml-auto">
-                      <Link href={`/chat?c=${item.conversation_id}`}>View session</Link>
+                      <a href={`/chat?c=${item.conversation_id}`}>View session</a>
                     </Button>
                   ) : (
                     <span className="text-muted-foreground text-xs">Session deleted</span>

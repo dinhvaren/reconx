@@ -23,6 +23,13 @@ async function expectNoHorizontalOverflow(page: Page) {
   expect(fits).toBe(true);
 }
 
+async function expectNoBrowserErrors(page: Page) {
+  await page.waitForTimeout(500);
+  const failures = browserErrors.get(page) ?? [];
+  expect(failures, "browser errors").toEqual([]);
+  failures.length = 0;
+}
+
 test("tasks and global run-budget settings work in mock mode", async ({ page }) => {
   await page.goto("/function/tasks");
   await expect(page.getByRole("tab", { name: "Current Tasks" })).toBeVisible();
@@ -38,6 +45,26 @@ test("tasks and global run-budget settings work in mock mode", async ({ page }) 
   await card.getByRole("button", { name: "Save" }).click();
   await expect(page.getByText("Global agent concurrency settings saved")).toBeVisible();
   await expectNoHorizontalOverflow(page);
+});
+
+test("query detail links navigate from task and finding lists", async ({ page }) => {
+  test.setTimeout(60_000);
+  await page.goto("/function/tasks");
+  await page.locator('a[href*="/function/tasks/detail"]').first().click();
+  await expect(page).toHaveURL(/\/function\/tasks\/detail\/?\?id=/);
+  await expect(page.locator("main")).toBeVisible();
+  await expectNoBrowserErrors(page);
+
+  await page.goto("/function/tasks");
+  await page.locator("tbody tr").first().locator("td").nth(4).click();
+  await expect(page).toHaveURL(/\/function\/tasks\/detail\/?\?id=/);
+  await expectNoBrowserErrors(page);
+
+  await page.goto("/function/findings");
+  await page.locator('a[href*="/function/findings/detail"]').first().click();
+  await expect(page).toHaveURL(/\/function\/findings\/detail\/?\?id=/);
+  await expect(page.locator("main")).toBeVisible();
+  await expectNoBrowserErrors(page);
 });
 
 test("tasks table fits its tablet container without horizontal scrolling", async ({ page }, testInfo) => {

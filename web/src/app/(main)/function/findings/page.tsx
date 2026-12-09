@@ -2,8 +2,6 @@
 
 import * as React from "react";
 
-import Link from "next/link";
-
 import {
   ArrowUpRightIcon,
   BugIcon,
@@ -1074,12 +1072,12 @@ export default function FindingsPage() {
                         </span>
                         {group.task_id !== null && (
                           <Button size="icon-sm" variant="ghost" asChild>
-                            <Link
+                            <a
                               href={`/function/tasks/detail?id=${group.task_id}`}
                               aria-label={`View task #${group.task_id}`}
                             >
                               <ArrowUpRightIcon />
-                            </Link>
+                            </a>
                           </Button>
                         )}
                       </div>

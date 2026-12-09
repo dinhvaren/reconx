@@ -2,8 +2,6 @@
 
 import * as React from "react";
 
-import Link from "next/link";
-
 import {
   ArrowUpRightIcon,
   ChevronRightIcon,
@@ -201,14 +199,14 @@ export function FindingsTable({
                 <TableCell className="max-w-md">
                   <div className="flex min-w-0 flex-col gap-0.5">
                     {f.finding_id ? (
-                      <Link
+                      <a
                         href={`/function/findings/detail?id=${f.finding_id}`}
                         onClick={(e) => e.stopPropagation()}
                         className="truncate font-medium hover:text-primary hover:underline"
                         title="View finding details"
                       >
                         {f.name || f.vulnclass || "Uncategorized"}
-                      </Link>
+                      </a>
                     ) : (
                       <span className="truncate font-medium">{f.name || f.vulnclass || "Uncategorized"}</span>
                     )}
@@ -256,7 +254,7 @@ export function FindingsTable({
                 </TableCell>
                 <TableCell>
                   {f.task_id ? (
-                    <Link
+                    <a
                       href={`/function/tasks/detail?id=${f.task_id}`}
                       onClick={(e) => e.stopPropagation()}
                       className="inline-flex max-w-full items-center gap-1 text-primary hover:underline"
@@ -264,7 +262,7 @@ export function FindingsTable({
                     >
                       <span className="truncate">{f.task_description}</span>
                       <ArrowUpRightIcon className="size-3 shrink-0" />
-                    </Link>
+                    </a>
                   ) : (
                     <span className="text-muted-foreground">—</span>
                   )}
@@ -274,10 +272,10 @@ export function FindingsTable({
                   <div className="flex items-center gap-1">
                     {retest ? (
                       <Button asChild size="sm" variant="ghost">
-                        <Link href={`/chat?c=${retest.conversation_id}`} title="View active retest session">
+                        <a href={`/chat?c=${retest.conversation_id}`} title="View active retest session">
                           <Spinner data-icon="inline-start" />
                           Retesting
-                        </Link>
+                        </a>
                       </Button>
                     ) : null}
                     {!retest && f.finding_id && !f.inherited ? (

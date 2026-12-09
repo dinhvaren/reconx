@@ -971,10 +971,10 @@ export default function DashboardPage() {
                 return (
                   <tr key={t.id} className="border-b transition-colors last:border-0 hover:bg-muted/30">
                     <td className="max-w-xs px-4 py-3">
-                      <Link href={`/function/tasks/detail?id=${t.id}`} className="group flex flex-col">
+                      <a href={`/function/tasks/detail?id=${t.id}`} className="group flex flex-col">
                         <span className="truncate font-medium group-hover:underline">{t.description}</span>
                         <span className="mt-0.5 truncate font-mono text-[10px] text-muted-foreground">{t.id}</span>
-                      </Link>
+                      </a>
                     </td>
                     <td className="px-4 py-3">
                       <StatusBadge domain="task" value={t.status} dot className="px-1.5 py-0 text-[10px]" />
