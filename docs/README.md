@@ -5,21 +5,23 @@ operating workflow.
 
 ## Application screenshots
 
-The core workflow views use the built-in Acme demo dataset; the login and
-current 9Router profile views come from the live local deployment. No personal
-assessment data is exposed.
+The images below were captured from the running Docker deployment on
+2026-12-09 using demo/local records already stored in PostgreSQL. Mock mode was
+not enabled, and dynamic values were redacted before publication. See the
+[screenshot manifest](images/runtime/SCREENSHOT_MANIFEST.md) for commit,
+viewport, data source, and redaction details.
 
 | Login | Dashboard |
 | :---: | :---: |
-| ![Login](images/login.png) | ![Dashboard](images/demo/dashboard.png) |
+| ![Login](images/runtime/login.png) | ![Dashboard](images/runtime/dashboard.png) |
 
 | Agent chat | Exploration graph |
 | :---: | :---: |
-| ![Agent chat](images/demo/chat-conversation.png) | ![Exploration graph](images/demo/task-graph.png) |
+| ![Agent chat](images/runtime/agent-chat.png) | ![Exploration graph](images/runtime/exploration-graph.png) |
 
 | Findings | LLM profiles |
 | :---: | :---: |
-| ![Findings](images/demo/findings.png) | ![LLM profiles](images/llm.png) |
+| ![Findings](images/runtime/findings.png) | ![LLM profiles](images/runtime/llm-profiles.png) |
 
 See the full [interface gallery](../README.md#interface), including task
 execution, findings, system configuration, dark mode, and mobile views.

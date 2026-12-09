@@ -16,98 +16,106 @@ traffic and evidence capture, findings, reports, and configurable LLM routing.
 
 ## Interface
 
-The gallery is captured at 1440 x 900. Core workflow views use RECONX's
-built-in Acme demo dataset (`NEXT_PUBLIC_MOCK=1`); login, notifications, and
-current model configuration are captured from the local deployment.
+The screenshots below were captured from the running Docker deployment on
+2026-12-09 using records already stored in PostgreSQL. They are not frontend
+mock-mode screenshots, and `NEXT_PUBLIC_MOCK` was not enabled for this capture.
+Dynamic values are redacted before publication. The source commit, runtime
+version, viewport, data type, and redaction status for every image are recorded
+in the [screenshot manifest](docs/images/runtime/SCREENSHOT_MANIFEST.md).
 
-The demo data is static and intentionally fictional. It contains no real user,
-target, credential, or assessment data.
+The gallery contains demo/local assessment data only. It does not claim that a
+stored finding is a validated real-world vulnerability or an independent
+benchmark result.
 
 ### Core workspace
 
 | Login | Dashboard |
 | :---: | :---: |
-| ![RECONX login](docs/images/login.png) | ![RECONX dashboard](docs/images/demo/dashboard.png) |
+| ![RECONX login](docs/images/runtime/login.png) | ![RECONX dashboard](docs/images/runtime/dashboard.png) |
 
-| Dashboard in dark mode | Task list |
+| Dashboard in dark mode | 1440 x 900 dashboard |
 | :---: | :---: |
-| ![Dashboard in dark mode](docs/images/demo/dashboard-dark.png) | ![Task list](docs/images/demo/tasks.png) |
+| ![Dashboard in dark mode](docs/images/runtime/dashboard-dark.png) | ![Dashboard at 1440 x 900](docs/images/runtime/dashboard-1440.png) |
+
+| Task list | Task overview |
+| :---: | :---: |
+| ![Task list](docs/images/runtime/tasks.png) | ![Task overview](docs/images/runtime/task-overview.png) |
 
 | Task sessions | Agent chat |
 | :---: | :---: |
-| ![Task sessions](docs/images/demo/task-sessions.png) | ![Agent chat](docs/images/demo/chat.png) |
+| ![Task sessions](docs/images/runtime/task-sessions.png) | ![Agent chat](docs/images/runtime/agent-chat.png) |
 
-| Human-in-the-loop conversation | Task overview |
+| Planner/Worker activity | Agent workspace |
 | :---: | :---: |
-| ![Human-in-the-loop conversation](docs/images/demo/chat-conversation.png) | ![Task overview](docs/images/demo/task-overview.png) |
-
-### Task execution
+| ![Planner and Worker activity](docs/images/runtime/planner-worker-activity.png) | ![Agent workspace](docs/images/runtime/agent-workspace.png) |
 
 | Exploration graph | Generated report |
 | :---: | :---: |
-| ![Exploration graph](docs/images/demo/task-graph.png) | ![Generated report](docs/images/demo/task-report.png) |
+| ![Exploration graph](docs/images/runtime/exploration-graph.png) | ![Generated report](docs/images/runtime/reports.png) |
+
+### Findings and evidence
 
 | Findings | Finding detail |
 | :---: | :---: |
-| ![Findings](docs/images/demo/findings.png) | ![Finding detail](docs/images/demo/finding-detail.png) |
+| ![Findings](docs/images/runtime/findings.png) | ![Finding detail](docs/images/runtime/finding-detail.png) |
 
-| Captured traffic | Tool runs |
+| Evidence | Captured traffic |
 | :---: | :---: |
-| ![Captured traffic](docs/images/demo/traffic.png) | ![Tool runs](docs/images/demo/tool-runs.png) |
+| ![Evidence](docs/images/runtime/evidence.png) | ![Captured traffic](docs/images/runtime/traffic.png) |
 
-| LLM records | Asset inventory |
+### Assets and execution records
+
+| Asset inventory | Asset synchronization |
 | :---: | :---: |
-| ![LLM records](docs/images/demo/llm-records.png) | ![Asset inventory](docs/images/demo/assets.png) |
+| ![Asset inventory](docs/images/runtime/assets.png) | ![Asset synchronization](docs/images/runtime/asset-sync.png) |
 
-### Assets and workspace
-
-| Asset synchronization | Workspace files |
+| Workspace files | Tool runs |
 | :---: | :---: |
-| ![Asset synchronization](docs/images/demo/asset-sync.png) | ![Workspace files](docs/images/demo/workspace.png) |
+| ![Workspace files](docs/images/runtime/workspace.png) | ![Tool runs](docs/images/runtime/tool-runs.png) |
 
-### Agents and tools
-
-| Current 9Router profiles | Agents |
+| LLM usage records | Agent configuration |
 | :---: | :---: |
-| ![Current 9Router profiles](docs/images/llm.png) | ![Agents](docs/images/demo/agents.png) |
+| ![LLM usage records](docs/images/runtime/llm-records.png) | ![Agent configuration](docs/images/runtime/agents.png) |
+
+### Integrations and tools
 
 | MCP servers | Skill library |
 | :---: | :---: |
-| ![MCP servers](docs/images/demo/mcp.png) | ![Skill library](docs/images/skills-library-live.png) |
+| ![MCP servers](docs/images/runtime/mcp.png) | ![Skill library](docs/images/runtime/skills.png) |
 
-| Tools | Command interception |
+| Tools | LLM profiles |
 | :---: | :---: |
-| ![Tools](docs/images/demo/tools.png) | ![Command interception](docs/images/demo/intercept-rules.png) |
+| ![Tools](docs/images/runtime/tools.png) | ![LLM profiles](docs/images/runtime/llm-profiles.png) |
 
 ### Safety and operations
 
-| Asset interception | Approval records |
+| Interception rules | Asset interception |
 | :---: | :---: |
-| ![Asset interception](docs/images/demo/asset-interception.png) | ![Approval records](docs/images/demo/approvals.png) |
+| ![Interception rules](docs/images/runtime/intercept-rules.png) | ![Asset interception](docs/images/runtime/asset-interception.png) |
 
-| System logs | Notifications |
+| Human approval | Approval records |
 | :---: | :---: |
-| ![System logs](docs/images/demo/logs.png) | ![Notifications](docs/images/notifications-live.png) |
+| ![Human approval](docs/images/runtime/human-approval.png) | ![Approval records](docs/images/runtime/approval-records.png) |
 
-| System settings | Mobile login |
+| Notifications | System logs |
 | :---: | :---: |
-| ![System settings](docs/images/demo/settings.png) | ![Mobile login](docs/images/demo/mobile/login.png) |
+| ![Notifications](docs/images/runtime/notifications.png) | ![System logs](docs/images/runtime/logs.png) |
+
+| System settings | |
+| :---: | :---: |
+| ![System settings](docs/images/runtime/settings.png) | |
 
 ### Mobile
 
-The mobile views use a 390 x 844 viewport and demonstrate the responsive
-sidebar, metrics cards, findings list, and model cards.
+The mobile views use a 390 x 844 viewport.
 
-| Mobile dashboard | Mobile findings |
+| Mobile login | Mobile dashboard |
 | :---: | :---: |
-| ![Mobile dashboard](docs/images/demo/mobile/dashboard.png) | ![Mobile findings](docs/images/demo/mobile/findings.png) |
+| ![Mobile login](docs/images/runtime/mobile-login.png) | ![Mobile dashboard](docs/images/runtime/mobile-dashboard.png) |
 
-| Mobile LLM profiles | |
+| Mobile findings | Mobile LLM profiles |
 | :---: | :---: |
-| ![Mobile LLM profiles](docs/images/demo/mobile/llm.png) | |
-
-The notifications view is from the live local deployment and currently has no
-configured delivery channels.
+| ![Mobile findings](docs/images/runtime/mobile-findings.png) | ![Mobile LLM profiles](docs/images/runtime/mobile-llm-profiles.png) |
 
 ## What is included
 
